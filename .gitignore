@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+.env
+*.key
+*.pem
+~$*.xlsx
+dataset/review-sheet*.xlsx
+
+
+# 학습 데이터(사람 정답 포함)·학습 결과
+data/
+runs/

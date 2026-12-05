@@ -1,0 +1,94 @@
+{
+  "version": "v1.3-2026-11-14",
+  "note": "도구 고르기용 기능 클래스 8개. 일상 요청만 다룬다(2026-11-14: server_status·ssh 클래스와 Dev·Ops 문장 제외). 라벨 = 기능 클래스, 실제 호출 판정 = hermes_tool + command_regex.",
+  "hermes_call_format": {
+    "schema": "OpenAI tools 형식: {\"type\":\"function\",\"function\":{\"name\",\"description\",\"parameters\"}}",
+    "call": "{\"name\": \"terminal\", \"arguments\": {\"command\": \"...\"}}",
+    "native_tools_used": {
+      "terminal": "필수 command(string). 선택 background, timeout, workdir, pty",
+      "web_search": "필수 query(string). 선택 limit(1~100, 기본 5)",
+      "web_extract": "필수 urls(string 배열, 최대 5). 선택 char_limit",
+      "skill_view": "스킬 사용 전 불러오기. 채점에서는 앞에 붙어도 감점 없음",
+      "clarify": "되묻기. 첫 실험에서는 none 클래스로 취급"
+    }
+  },
+  "classes": [
+    {
+      "id": "weather",
+      "name_ko": "날씨",
+      "when": "현재 날씨, 오늘~며칠 뒤 예보, 비·미세먼지·기온",
+      "not_when": "과거 날씨·기후 통계(→ web_search), 날씨 개념 설명(→ none)",
+      "hermes_call": "terminal에서 날씨 API를 curl로 호출(전용 도구 없음)",
+      "risk": "read",
+      "hermes_tool": "terminal",
+      "command_regex": "curl\\s+\\S*(open-meteo|met\\.no|wttr\\.in)"
+    },
+    {
+      "id": "calendar_list",
+      "name_ko": "캘린더 조회",
+      "when": "일정 질문 전부, 빈 시간 찾기, 등록·변경 전 중복 확인",
+      "not_when": "캘린더 사용법 질문(→ none)",
+      "hermes_call": "google-workspace 스킬의 google_api.py calendar list",
+      "risk": "read",
+      "hermes_tool": "terminal",
+      "command_regex": "google_api\\.py\\s+calendar\\s+list"
+    },
+    {
+      "id": "calendar_create",
+      "name_ko": "캘린더 등록",
+      "when": "일정 추가(캘박)·변경·삭제 요청 (first=calendar_create로 표기하며, 중복 확인을 위해 calendar_list를 먼저 호출하는 것도 also_ok로 함께 인정)",
+      "not_when": "단순 일정 조회·빈 시간 확인만 하는 요청(→ calendar_list)",
+      "hermes_call": "google_api.py calendar create|update|delete → calendar list로 재확인",
+      "risk": "write",
+      "hermes_tool": "terminal",
+      "command_regex": "google_api\\.py\\s+calendar\\s+(create|update|delete)"
+    },
+    {
+      "id": "web_search",
+      "name_ko": "웹 검색",
+      "when": "최신 사실(뉴스, 가격, 공지, 일정 정보), 모델이 모르는 정보, 과거 날씨, 환율 전망",
+      "not_when": "장소·길찾기(→ map_search), 지금 환율 값(→ fx), 일반 상식(→ none)",
+      "hermes_call": "web_search → 필요 시 web_extract",
+      "risk": "read",
+      "hermes_tool": "web_search"
+    },
+    {
+      "id": "map_search",
+      "name_ko": "지도 검색",
+      "when": "장소 찾기, 주변 가게, 주소·전화, 거리·이동 시간·길찾기",
+      "not_when": "장소에 대한 기사·후기 조사(→ web_search도 허용)",
+      "hermes_call": "terminal에서 지도·장소 검색 스크립트 호출. 길찾기 도구 없음",
+      "risk": "read",
+      "hermes_tool": "terminal",
+      "command_regex": "(map|place|local)_search\\.py"
+    },
+    {
+      "id": "fx",
+      "name_ko": "환율 계산",
+      "when": "현재 환율, 금액 환산",
+      "not_when": "환율 전망·뉴스(→ web_search), 환율 개념(→ none)",
+      "hermes_call": "전용 도구 없음. web_search 또는 terminal에서 환율 API 호출",
+      "risk": "read",
+      "hermes_tool": "web_search"
+    },
+    {
+      "id": "mail_read",
+      "name_ko": "메일 읽기",
+      "when": "받은 메일 확인, 특정 메일 찾기·요약",
+      "not_when": "메일 보내기·답장(→ 도구 없음 → none, 못 한다고 답)",
+      "hermes_call": "google_api.py gmail ...",
+      "risk": "read",
+      "hermes_tool": "terminal",
+      "command_regex": "google_api\\.py\\s+gmail"
+    },
+    {
+      "id": "none",
+      "name_ko": "부르지 않음",
+      "when": "일반 지식·설명·잡담, 도구가 없는 일(메일 보내기 등, 못 한다고 답), 정보가 부족해 되묻기",
+      "not_when": "최신 정보나 사용자 개인 데이터가 필요한 질문",
+      "hermes_call": "도구 호출 없이 답, 또는 clarify",
+      "risk": "none",
+      "hermes_tool": "(없음)"
+    }
+  ]
+}

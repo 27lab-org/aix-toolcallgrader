@@ -63,6 +63,8 @@ GitHub 파일 크기 제한(100MB) 때문에 큰 텐서는 `weights-*.safetensor
 - TF-IDF 기준선과의 차이도 유의하지 않다. 사람 상한(약 0.91)까지는 거리가 있다.
 - 전체 표와 검정은 [results/final-test-report.md](results/final-test-report.md).
 
+**이 저장소의 `model/`(시드 44) 단독 결과.** 위 표의 3시드 평균은 참고용이고, 실제로 공개한 모델은 시드 44 하나다. 290건에서 정확도 236/290 = 0.814, loose 정확도(정답 또는 함께 허용된 도구) 245/290 = 0.845, macro-F1 0.815(정답에 나온 18클래스). 출처별로 test 237건은 196/237 = 0.827(macro-F1 0.768), holdout 53건은 40/53 = 0.755(0.777)다. 채점기(T=2.45, τ=0.06)는 허용 목록 밖 도구를 141/4,916 = 2.9% 받아들였고, 함께 허용된 도구를 3/14 = 21% 기각했으며, 정답 도구를 32/290 = 11.0% 기각했다. 언어별(문항의 `lang` 필드) 정확도는 한국어 149/184 = 0.810, 영어 51/63 = 0.810, 한영 혼용 36/43 = 0.837로 언어별 차이가 작다. CPU 전용 torch(2.15.0+cpu, AMD EPYC 7302 가상머신 20스레드)에서 한 문장씩(batch 1) 처리하면 p50 59.6ms, p95 84.5ms, 평균 62.6ms이고(290문장 중 첫 10개 제외), 모델 로딩은 36.6초 걸렸다. 문항별 예측은 [results/final-test-predictions-s44.jsonl](results/final-test-predictions-s44.jsonl)(요청, 이전 대화, 정답, 예측, 상위 3개 확률, 채점기 허용 목록), 숫자는 [results/final-test-s44.json](results/final-test-s44.json)에 있고 [results/language_cpu.py](results/language_cpu.py)로 다시 계산할 수 있다(`metrics`, `cpu`). 공개 `model/`로 다시 예측하면 290건 모두 파일의 예측과 같다.
+
 ## 데이터 (이 저장소에는 없음)
 
 | 분할 | 전체 | 사람 정답 |
@@ -72,7 +74,7 @@ GitHub 파일 크기 제한(100MB) 때문에 큰 텐서는 `weights-*.safetensor
 | test | 243 | 237 |
 | holdout | 53 | 53 |
 
-데이터셋, 사람 정답, 예측 파일은 넣지 않았으므로 **학습과 점수는 이 저장소만으로 재현할 수 없다.** 실행(`predict.py`)은 된다.
+학습 데이터셋과 train·val 사람 정답은 넣지 않았으므로 **학습은 이 저장소만으로 재현할 수 없다.** 실행(`predict.py`)은 되고, 최종 시험 290건의 정답과 시드 44 예측은 `results/final-test-predictions-s44.jsonl`에 있어 그 점수는 다시 계산할 수 있다.
 
 ## 한계
 
@@ -88,7 +90,7 @@ GitHub 파일 크기 제한(100MB) 때문에 큰 텐서는 `weights-*.safetensor
 | `predict.py` | 실행·채점 예시 (모델 불러오기 포함) |
 | `model/` | 바꾼 모델 가중치, 토크나이저, 라벨·설정(`grader.json`) |
 | `train/` | 데이터 내보내기, TF-IDF 기준선, 학습(`train.py`), 평가·속도 측정, 프런티어 기준선 ([실행 방법](train/README.md)) |
-| `results/` | 최종 시험 보고서와 그 스크립트 (경로는 기록용) |
+| `results/` | 최종 시험 보고서와 그 스크립트 (경로는 기록용), 시드 44 문항별 예측·숫자·재현 스크립트 |
 | `docs/` | 실험 계획, Opus 라벨 지시문 |
 | `labeling-guide*.md`, `tools*.json`, `seed-examples*.jsonl`, `prompts.md` | 라벨 기준, 도구 정의, 라벨 예시(시험셋과 겹치는 문장 제외), 프롬프트 |
 | `build_*.py`, `merge_labels.py`, `restat.py` | 데이터·라벨·통계를 만든 코드 (실행하려면 데이터가 필요) |

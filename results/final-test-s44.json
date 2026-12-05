@@ -1,0 +1,393 @@
+{
+ "model": "model/ (laya-ko, cls, sqrt class weight, lr 5e-5, seed 44), T=2.45, tau=0.06 (val only)",
+ "all": {
+  "n": 290,
+  "acc": {
+   "num": 236,
+   "den": 290,
+   "frac": "236/290",
+   "value": 0.8138
+  },
+  "loose_acc": {
+   "num": 245,
+   "den": 290,
+   "frac": "245/290",
+   "value": 0.8448
+  },
+  "macro_f1": 0.815,
+  "n_classes": 18,
+  "grader": {
+   "invalid_accept": {
+    "num": 141,
+    "den": 4916,
+    "frac": "141/4916",
+    "value": 0.0287
+   },
+   "also_ok_reject": {
+    "num": 3,
+    "den": 14,
+    "frac": "3/14",
+    "value": 0.2143
+   },
+   "gold_reject": {
+    "num": 32,
+    "den": 290,
+    "frac": "32/290",
+    "value": 0.1103
+   }
+  }
+ },
+ "test": {
+  "n": 237,
+  "acc": {
+   "num": 196,
+   "den": 237,
+   "frac": "196/237",
+   "value": 0.827
+  },
+  "loose_acc": {
+   "num": 205,
+   "den": 237,
+   "frac": "205/237",
+   "value": 0.865
+  },
+  "macro_f1": 0.7681,
+  "n_classes": 10,
+  "grader": {
+   "invalid_accept": {
+    "num": 93,
+    "den": 4015,
+    "frac": "93/4015",
+    "value": 0.0232
+   },
+   "also_ok_reject": {
+    "num": 3,
+    "den": 14,
+    "frac": "3/14",
+    "value": 0.2143
+   },
+   "gold_reject": {
+    "num": 27,
+    "den": 237,
+    "frac": "27/237",
+    "value": 0.1139
+   }
+  }
+ },
+ "holdout": {
+  "n": 53,
+  "acc": {
+   "num": 40,
+   "den": 53,
+   "frac": "40/53",
+   "value": 0.7547
+  },
+  "loose_acc": {
+   "num": 40,
+   "den": 53,
+   "frac": "40/53",
+   "value": 0.7547
+  },
+  "macro_f1": 0.7769,
+  "n_classes": 12,
+  "grader": {
+   "invalid_accept": {
+    "num": 48,
+    "den": 901,
+    "frac": "48/901",
+    "value": 0.0533
+   },
+   "also_ok_reject": {
+    "num": 0,
+    "den": 0,
+    "frac": "0/0",
+    "value": null
+   },
+   "gold_reject": {
+    "num": 5,
+    "den": 53,
+    "frac": "5/53",
+    "value": 0.0943
+   }
+  }
+ },
+ "language_rule": "lang field of each test item (ko/en/mix, set when the sentence was written); cross-check by request characters: hangul share h/(h+l) >= 0.9 ko, <= 0.1 en, else mix",
+ "language_s44": {
+  "ko": {
+   "n": 184,
+   "acc": {
+    "num": 149,
+    "den": 184,
+    "frac": "149/184",
+    "value": 0.8098
+   },
+   "loose_acc": {
+    "num": 155,
+    "den": 184,
+    "frac": "155/184",
+    "value": 0.8424
+   },
+   "macro_f1": 0.8236,
+   "n_classes": 17
+  },
+  "en": {
+   "n": 63,
+   "acc": {
+    "num": 51,
+    "den": 63,
+    "frac": "51/63",
+    "value": 0.8095
+   },
+   "loose_acc": {
+    "num": 53,
+    "den": 63,
+    "frac": "53/63",
+    "value": 0.8413
+   },
+   "macro_f1": 0.7561,
+   "n_classes": 15
+  },
+  "mix": {
+   "n": 43,
+   "acc": {
+    "num": 36,
+    "den": 43,
+    "frac": "36/43",
+    "value": 0.8372
+   },
+   "loose_acc": {
+    "num": 37,
+    "den": 43,
+    "frac": "37/43",
+    "value": 0.8605
+   },
+   "macro_f1": 0.7786,
+   "n_classes": 16
+  }
+ },
+ "language_char_rule_agreement": {
+  "num": 277,
+  "den": 290,
+  "frac": "277/290",
+  "value": 0.9552
+ },
+ "language_s44_char_rule": {
+  "ko": {
+   "n": 173,
+   "acc": {
+    "num": 141,
+    "den": 173,
+    "frac": "141/173",
+    "value": 0.815
+   },
+   "loose_acc": {
+    "num": 147,
+    "den": 173,
+    "frac": "147/173",
+    "value": 0.8497
+   },
+   "macro_f1": 0.8522,
+   "n_classes": 16
+  },
+  "en": {
+   "n": 63,
+   "acc": {
+    "num": 51,
+    "den": 63,
+    "frac": "51/63",
+    "value": 0.8095
+   },
+   "loose_acc": {
+    "num": 53,
+    "den": 63,
+    "frac": "53/63",
+    "value": 0.8413
+   },
+   "macro_f1": 0.7561,
+   "n_classes": 15
+  },
+  "mix": {
+   "n": 54,
+   "acc": {
+    "num": 44,
+    "den": 54,
+    "frac": "44/54",
+    "value": 0.8148
+   },
+   "loose_acc": {
+    "num": 45,
+    "den": 54,
+    "frac": "45/54",
+    "value": 0.8333
+   },
+   "macro_f1": 0.7528,
+   "n_classes": 16
+  }
+ },
+ "language_compare": {
+  "note": "from prediction files not in this repo",
+  "b-tfidf": {
+   "all": {
+    "n": 290,
+    "acc": {
+     "num": 230,
+     "den": 290,
+     "frac": "230/290",
+     "value": 0.7931
+    },
+    "loose_acc": {
+     "num": 240,
+     "den": 290,
+     "frac": "240/290",
+     "value": 0.8276
+    },
+    "macro_f1": 0.7974,
+    "n_classes": 18
+   },
+   "ko": {
+    "n": 184,
+    "acc": {
+     "num": 146,
+     "den": 184,
+     "frac": "146/184",
+     "value": 0.7935
+    },
+    "loose_acc": {
+     "num": 152,
+     "den": 184,
+     "frac": "152/184",
+     "value": 0.8261
+    },
+    "macro_f1": 0.8594,
+    "n_classes": 17
+   },
+   "en": {
+    "n": 63,
+    "acc": {
+     "num": 50,
+     "den": 63,
+     "frac": "50/63",
+     "value": 0.7937
+    },
+    "loose_acc": {
+     "num": 53,
+     "den": 63,
+     "frac": "53/63",
+     "value": 0.8413
+    },
+    "macro_f1": 0.7393,
+    "n_classes": 15
+   },
+   "mix": {
+    "n": 43,
+    "acc": {
+     "num": 34,
+     "den": 43,
+     "frac": "34/43",
+     "value": 0.7907
+    },
+    "loose_acc": {
+     "num": 35,
+     "den": 43,
+     "frac": "35/43",
+     "value": 0.814
+    },
+    "macro_f1": 0.6899,
+    "n_classes": 16
+   }
+  },
+  "c-laya-1127": {
+   "all": {
+    "n": 290,
+    "acc": {
+     "num": 238,
+     "den": 290,
+     "frac": "238/290",
+     "value": 0.8207
+    },
+    "loose_acc": {
+     "num": 247,
+     "den": 290,
+     "frac": "247/290",
+     "value": 0.8517
+    },
+    "macro_f1": 0.8041,
+    "n_classes": 18
+   },
+   "ko": {
+    "n": 184,
+    "acc": {
+     "num": 148,
+     "den": 184,
+     "frac": "148/184",
+     "value": 0.8043
+    },
+    "loose_acc": {
+     "num": 154,
+     "den": 184,
+     "frac": "154/184",
+     "value": 0.837
+    },
+    "macro_f1": 0.8049,
+    "n_classes": 17
+   },
+   "en": {
+    "n": 63,
+    "acc": {
+     "num": 53,
+     "den": 63,
+     "frac": "53/63",
+     "value": 0.8413
+    },
+    "loose_acc": {
+     "num": 55,
+     "den": 63,
+     "frac": "55/63",
+     "value": 0.873
+    },
+    "macro_f1": 0.7922,
+    "n_classes": 15
+   },
+   "mix": {
+    "n": 43,
+    "acc": {
+     "num": 37,
+     "den": 43,
+     "frac": "37/43",
+     "value": 0.8605
+    },
+    "loose_acc": {
+     "num": 38,
+     "den": 43,
+     "frac": "38/43",
+     "value": 0.8837
+    },
+    "macro_f1": 0.7988,
+    "n_classes": 16
+   }
+  }
+ },
+ "cpu_benchmark": {
+  "cpu": "AMD EPYC 7302 16-Core Processor",
+  "os": "Windows-11-10.0.26300-SP0",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.26.0",
+  "threads": 20,
+  "model_load_s": 36.63,
+  "n": 280,
+  "warmup_excluded": 10,
+  "batch": 1,
+  "latency_ms": {
+   "p50": 59.6,
+   "p95": 84.5,
+   "mean": 62.6,
+   "max": 183.8
+  },
+  "same_pred_as_file": {
+   "num": 290,
+   "den": 290,
+   "frac": "290/290",
+   "value": 1.0
+  }
+ }
+}

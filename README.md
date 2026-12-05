@@ -5,7 +5,7 @@
 ## 바로 써 보기
 
 ```bash
-pip install torch transformers safetensors
+pip install torch "transformers>=5" safetensors
 python predict.py "내일 부산 비 와?"
 python predict.py --context "회의 3시로 잡아줘" "그거 30분 늦춰줘"
 python predict.py --grade calendar_create "내일 오후 3시에 치과 예약 넣어줘"
@@ -33,6 +33,18 @@ GitHub 파일 크기 제한(100MB) 때문에 큰 텐서는 `weights-*.safetensor
 4. 글자 n-gram TF-IDF + 로지스틱 회귀 기준선과 비교한다.
 
 수업 연결: Lightning(9주), BERT 분류(10주), 전이학습(11주).
+
+## 학습 전 vs 학습 후 (val 285건)
+
+학습 전 laya-ko에는 우리 18개 도구를 고르는 헤드가 없다. 그래서 인코더를 얼린 채 분류 헤드(로지스틱 회귀)만 같은 train으로 학습해 "학습 전 모델이 원래 아는 것"을 재고, 인코더까지 미세조정한 `model/`과 비교했다.
+
+| 모델 | 정확도 | macro-F1 |
+|---|---|---|
+| 학습 전 laya-ko (인코더 고정 + 헤드만 학습) | 0.589 | 0.547 |
+| TF-IDF 기준선 | | 0.775 |
+| **바꾼 모델 `model/` (미세조정)** | **0.856** | **0.865** |
+
+미세조정으로 정확도 +27점, macro-F1 +32점. `model/`은 시드 3개 중 val이 가장 좋은 것을 골랐으므로 val 점수는 약간 낙관적이다(3시드 평균 macro-F1 0.847). 스크립트 [results/base_vs_finetuned.py](results/base_vs_finetuned.py), 결과 [json](results/base_vs_finetuned.json).
 
 ## 결과: 최종 시험 (2026-12-04, 1회만 실행)
 

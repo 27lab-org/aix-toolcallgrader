@@ -1,0 +1,29 @@
+{
+ "labels": [
+  "weather",
+  "calendar_list",
+  "calendar_create",
+  "web_search",
+  "map_search",
+  "fx",
+  "mail_read",
+  "memory",
+  "session_search",
+  "cronjob",
+  "file",
+  "web_extract",
+  "browser",
+  "execute_code",
+  "image_generate",
+  "vision_analyze",
+  "text_to_speech",
+  "none"
+ ],
+ "pool": "cls",
+ "max_len": 128,
+ "temperature": 2.45,
+ "tau": 0.06,
+ "base_model": "2nugu/laya-ko",
+ "base_revision": "b68ecaf6ff6d1e8a5b60aa20c4e07a61cd4cb2e0",
+ "train": "human gold labels (train 2,248), class_weight sqrt, lr 5e-5, 10 epochs, seed 44"
+}

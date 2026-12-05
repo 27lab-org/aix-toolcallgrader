@@ -1,6 +1,6 @@
 """툴콜 채점기 실행 예시: 요청(과 이전 대화)을 넣으면 처음 불러야 할 도구를 고른다.
 
-    pip install torch transformers safetensors
+    pip install torch "transformers>=5" safetensors
     python predict.py "내일 부산 비 와?"
     python predict.py --context "회의 3시로 잡아줘" "그거 30분 늦춰줘"
     python predict.py --grade calendar_create "내일 오후 3시에 치과 예약 넣어줘"   # 채점: 이 도구 선택이 허용되는가
